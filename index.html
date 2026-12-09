@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101412">
+<meta name="description" content="Tu preparación semanal para llegar mejor al fútbol 7.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>VOLANDO · Fútbol 7</title>
+<style>
+:root{color-scheme:dark;--bg:#0d110f;--panel:#171e1a;--panel2:#202923;--line:#303b34;--text:#f2f6f2;--muted:#a6b2a9;--green:#b7f36b;--green2:#25391c;--orange:#ffbd69;--red:#ff7777;--r:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 12px;max-width:760px;margin:auto}header .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.18em}h1{font-size:28px;line-height:1.05;margin:7px 0 5px}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:8px 14px 28px}.screen{display:none}.screen.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.pill{display:inline-flex;align-items:center;border-radius:99px;background:var(--panel2);padding:5px 9px;color:var(--muted);font-size:11px;font-weight:700}.pill.green{background:var(--green2);color:var(--green)}.pill.warn{background:#3a2b18;color:var(--orange)}.pill.red{background:#3b2020;color:var(--red)}
+.big{font-size:32px;font-weight:850;letter-spacing:-.04em}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:14px;background:var(--green);color:#10150d;font-weight:800;font-size:14px;padding:13px 15px;min-height:46px;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#542929;color:#fff}button:disabled{opacity:.45}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#111713;color:var(--text);padding:12px;font:inherit;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);min-height:0}input[type=range]{padding:0;accent-color:var(--green)}label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:10px 0 5px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111713ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:var(--muted);padding:8px 5px;min-height:52px;flex:1;font-size:11px}.nav button.active{color:var(--green)}.nav .ico{font-size:20px;display:block;margin-bottom:1px}
+.task{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task input{margin-top:4px;flex:0 0 22px}.task.done .tasktitle{text-decoration:line-through;color:var(--muted)}.time{font-variant-numeric:tabular-nums;color:var(--green);font-weight:800;font-size:13px;min-width:52px}
+.exercise{padding:14px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise p{margin:4px 0;color:var(--muted);font-size:13px}
+.counter{display:flex;align-items:center;gap:8px}.counter button{min-width:42px;padding:8px}.counter strong{min-width:44px;text-align:center;font-size:20px}
+.timer{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;text-align:center;padding:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);padding:12px;border-radius:14px}.metric b{font-size:22px;display:block}
+.progressbar{height:8px;border-radius:9px;background:#303a33;overflow:hidden;margin:10px 0}.progressbar span{height:100%;display:block;background:var(--green);width:0}
+canvas{width:100%;height:180px;background:#111713;border-radius:12px}
+.notice{border-left:3px solid var(--orange);padding:10px 12px;background:#2a2319;border-radius:8px;color:#f5d6a8;font-size:13px;margin:10px 0}.notice.red{border-color:var(--red);background:#2b1b1b;color:#ffc1c1}.notice.green{border-color:var(--green);background:#1d2a19;color:#d7f4bd}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:750;cursor:pointer}
+.meal{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.meal input{margin-top:2px}
+footer{text-align:center;color:#718077;font-size:11px;padding:10px}
+@media(min-width:650px){main{padding-top:16px}.nav{left:50%;transform:translateX(-50%);max-width:760px;border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">TU SEMANA · TU RENDIMIENTO</div><h1>VOLANDO<span style="color:var(--green)">.</span></h1><div class="sub" id="headerDate"></div></header>
+<main>
+<section id="today" class="screen active">
+ <div class="card">
+  <div class="row between"><span class="pill green" id="dayType">PLAN DEL DÍA</span><span class="pill" id="weekLabel">Semana 1</span></div>
+  <div class="row between" style="margin-top:10px"><div><div class="sub">Tu siguiente objetivo</div><div class="big" id="nextTitle">Empezar bien</div></div><div style="text-align:right"><div class="sub">Cumplimiento hoy</div><div class="big" id="todayPct">0%</div></div></div>
+  <div class="progressbar"><span id="todayBar"></span></div>
+  <div class="sub" id="dayHint"></div>
+ </div>
+ <div id="safetyNotice"></div>
+ <div class="row between" style="margin:18px 2px 10px"><h2 style="margin:0">Tu agenda</h2><span class="tiny">Marca al completar</span></div>
+ <div class="card" id="agenda"></div>
+ <div class="card">
+  <div class="row between"><div><h3>¿Tienes dolor?</h3><div class="tiny">Si es agudo, no intentes completar la sesión.</div></div><button class="danger" onclick="acutePain()">Tengo dolor</button></div>
+ </div>
+ <div class="card"><h3>Comidas de hoy</h3><div id="meals"></div></div>
+</section>
+<section id="workout" class="screen">
+ <div class="row between"><div><div class="eyebrow">SESIÓN GUIADA</div><h2 id="workoutTitle">Entreno</h2></div><span class="pill green" id="workoutDay"></span></div>
+ <div id="workoutSafety"></div><div class="card" id="workoutList"></div>
+ <div class="card"><h3>Temporizador de descanso</h3><div class="timer" id="timerDisplay">01:30</div><div class="row"><button class="secondary grow" onclick="startTimer()">Iniciar</button><button class="secondary grow" onclick="pauseTimer()">Pausar</button><button class="ghost" onclick="resetTimer()">Reiniciar</button></div><div class="tiny" style="text-align:center;margin-top:8px">90 s por defecto · ajusta el descanso según la sesión</div></div>
+ <button class="danger" style="width:100%" onclick="acutePain()">Tengo dolor · detener sesión</button>
+</section>
+<section id="log" class="screen">
+ <h2>Registro diario</h2><div class="sub">Registra cómo has dormido y cómo responde tu cuerpo.</div>
+ <div class="card">
+  <label>Fecha</label><input type="date" id="logDate">
+  <label>Horas de sueño</label><input type="number" id="sleep" min="0" max="16" step=".25" placeholder="8">
+  <label>Molestia ahora (0-10)</label><div class="row"><input type="range" id="soreness" min="0" max="10" value="0" oninput="document.getElementById('soreVal').textContent=this.value"><b id="soreVal">0</b></div>
+  <label>Molestia a la mañana siguiente (0-10)</label><div class="row"><input type="range" id="nextSoreness" min="0" max="10" value="0" oninput="document.getElementById('nextVal').textContent=this.value"><b id="nextVal">0</b></div>
+  <label>Esfuerzo percibido (1-10)</label><div class="row"><input type="range" id="effort" min="1" max="10" value="5" oninput="document.getElementById('effortVal').textContent=this.value"><b id="effortVal">5</b></div>
+  <label>Notas</label><textarea id="notes" rows="2" placeholder="Sensaciones, contexto, observaciones…"></textarea>
+  <button style="width:100%;margin-top:14px" onclick="saveLog()">Guardar registro</button>
+ </div><div id="logFeedback"></div><div class="card"><h3>Últimos registros</h3><div id="recentLogs" class="tiny">Todavía no hay registros.</div></div>
+</section>
+<section id="progress" class="screen">
+ <h2>Tu progreso</h2>
+ <div class="grid2"><div class="metric"><span class="tiny">Cumplimiento esta semana</span><b id="weekPct">0%</b><span class="tiny" id="weekCount">0 tareas completadas</span></div><div class="metric"><span class="tiny">Racha de semanas</span><b id="streak">0</b><span class="tiny">semanas con actividad</span></div></div>
+ <div class="card" style="margin-top:12px"><h3>Sueño y molestias</h3><canvas id="chart" width="600" height="220"></canvas><div class="tiny">Últimos 14 registros · tendencia orientativa</div></div>
+ <div class="card"><h3>Test de puente a una pierna</h3><p class="tiny">Cada 4 semanas. Registra repeticiones técnicamente válidas por lado, sin llegar al fallo. No lo realices si hay dolor o no tienes autorización profesional para hacerlo.</p><div class="row between"><span class="pill" id="bridgeDue">Próximo test: semana 4</span><span class="tiny" id="bridgeLast">Sin registros</span></div><label>Izquierda · repeticiones</label><input type="number" id="bridgeL" min="0" placeholder="0"><label>Derecha · repeticiones</label><input type="number" id="bridgeR" min="0" placeholder="0"><label>Observaciones</label><input id="bridgeNote" placeholder="Dolor, técnica, fatiga…"><button style="width:100%;margin-top:12px" onclick="saveBridge()">Guardar test</button><div id="bridgeHistory" class="tiny" style="margin-top:10px"></div></div>
+ <div class="notice">La simetría entre piernas no demuestra por sí sola que estés preparado para volver a jugar. Interpreta estos datos con tu fisioterapeuta.</div>
+</section>
+<section id="settings" class="screen">
+ <h2>Ajustes</h2>
+ <div class="card"><h3>Seguridad y autorización</h3><div class="notice">Los entrenamientos no están bloqueados. Esta preferencia registra tu situación, pero no sustituye una valoración clínica ni autoriza por sí misma a correr, saltar o golpear.</div><label class="row" style="color:var(--text);font-size:14px"><input type="checkbox" id="medical"> He recibido visto bueno médico/fisioterapéutico</label><label>Alcance de las pautas profesionales</label><textarea id="medicalNotes" rows="2" placeholder="Anota límites, ejercicios permitidos y señales de alarma indicadas por tu profesional"></textarea></div>
+ <div class="card"><h3>Partido semanal</h3><label>Día</label><select id="matchDay"><option value="6">Sábado</option><option value="0">Domingo</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option></select><label>Hora</label><input type="time" id="matchTime" value="19:00"><label>¿Miércoles por la tarde?</label><select id="wedMode"><option value="office">Oficina · entreno 18:45</option><option value="home">Casa · entreno 18:15</option></select><label>Semana del plan</label><input type="number" id="planWeek" min="1" value="1"><div class="tiny">Desde semana 5 no se proponen cargas nuevas: se solicita revisar el plan.</div><button style="width:100%;margin-top:12px" onclick="saveSettings()">Guardar ajustes</button></div>
+ <div class="card"><h3>Suplementos opcionales</h3><label class="row" style="color:var(--text);font-size:14px"><input type="checkbox" id="creatine"> Creatina 3-5 g diarios</label><label class="row" style="color:var(--text);font-size:14px"><input type="checkbox" id="caffeine"> Cafeína 150-200 mg antes del partido (solo si ya la has probado y no afecta al sueño)</label><p class="tiny">No son necesarios para cumplir el plan. Evita la cafeína si tienes contraindicaciones o te altera el sueño.</p></div>
+ <div class="card"><h3>Recordatorios</h3><p class="tiny">Las notificaciones locales dependen del navegador y del permiso concedido. En iPhone, las notificaciones web requieren añadir la PWA a la pantalla de inicio y permitirlas; no se garantiza la ejecución puntual si iOS suspende la app.</p><button class="secondary" style="width:100%" onclick="enableNotifications()">Activar permiso de notificaciones</button><div id="notifStatus" class="tiny" style="margin-top:8px"></div></div>
+ <div class="card"><h3>Datos y privacidad</h3><p class="tiny">Los datos se guardan en este dispositivo. Exporta una copia periódicamente; borrar los datos del navegador puede eliminarlos.</p><div class="row"><button class="secondary grow" onclick="exportData()">Exportar copia</button><button class="secondary grow" onclick="document.getElementById('importFile').click()">Importar copia</button></div><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"><button class="ghost" style="width:100%;margin-top:10px" onclick="resetData()">Borrar todos mis datos</button></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-screen="today" onclick="showScreen('today')"><span class="ico">◷</span>Hoy</button>
+<button data-screen="workout" onclick="showScreen('workout')"><span class="ico">⚡</span>Entreno</button>
+<button data-screen="log" onclick="showScreen('log')"><span class="ico">＋</span>Registro</button>
+<button data-screen="progress" onclick="showScreen('progress')"><span class="ico">↗</span>Progreso</button>
+<button data-screen="settings" onclick="showScreen('settings')"><span class="ico">⚙</span>Ajustes</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const localISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayNames=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const defaults={medical:false,medicalNotes:'',matchDay:6,matchTime:'19:00',wedMode:'office',week:1,creatine:false,caffeine:false,logs:[],checks:{},bridges:[],painEvents:[],meals:{}};
+let data=loadData(), timerSec=90,timerInt=null;
+function loadData(){try{return {...defaults,...JSON.parse(localStorage.getItem('volandoData')||'{}')}}catch(e){return {...defaults}}}
+function save(){localStorage.setItem('volandoData',JSON.stringify(data))}
+function dateObj(s=todayISO()){return new Date(s+'T12:00:00')}
+function weekStart(d=new Date()){let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function weekKey(d=todayISO()){return weekStart(dateObj(d)).toISOString().slice(0,10)}
+function dayPlan(d=new Date()){
+ const n=d.getDay(), key=localISO(d), isMatch=n===Number(data.matchDay);
+ let tasks=[],kind='',hint='';
+ const add=(time,title,desc='',type='routine')=>tasks.push({time,title,desc,type});
+ if(isMatch){kind='Día de partido';hint='Prioriza llegar descansado, comer con tiempo y hacer un calentamiento progresivo.';add('07:30','Arriba y desayuno','Como tarde; ajusta si necesitas más descanso.');add('15:00','Comida fuerte','3-4 horas antes del partido; ajusta según tolerancia.');add('18:20','Preparación y botas','Hidratación, equipación y llegar con margen.');add('18:40','Calentamiento FIFA 11+','15-20 min con esprints progresivos.');add(data.matchTime,'PARTIDO','No te enfríes; sal si el isquio pincha.','match');}
+ else if(n===6){kind='Sábado · descanso';hint='Día sin partido: descanso, paseo suave si te apetece y prioriza sueño e hidratación.';add('07:30','Arriba y desayuno');add('15:00','Comida habitual','No necesitas una comida prepartido si no juegas.');add('21:30','Luces bajas y preparar el domingo');add('22:15','A la cama');}
+ else if(n===0){kind='Domingo · recuperación';hint='Recuperación suave: paseo o bici 30-40 min, sin convertirlo en otra sesión dura.';add('07:30','Arriba y desayuno');add('11:00','Paseo o bici','30-40 min, suave.','recovery');add('21:30','Luces bajas y preparar el lunes');add('22:15','A la cama');}
+ else if([1,4,5].includes(n)){kind='Teletrabajo';hint=n===5?'Viernes libre de entrenamiento: prioriza recuperar para el partido.':'Día de trabajo desde casa.';add('07:00','Arriba y desayuno');add('07:30','Trabajo');add('10:30','Almuerzo');add('15:00','Comida');add('16:30','Merienda');if(n!==5){add('16:45','Calentamiento','10 min, solo si procede y sin dolor.','warmup');add('17:00','Entrenamiento','Sesión programada; respeta tus pautas profesionales.','workout');}add('21:00','Cena');add('21:30','Luces bajas y preparar mañana');add('21:45','Sin pantallas y ducha');add('22:15','A la cama');add('22:30','Luces fuera');}
+ else {kind='Oficina';hint=n===2?'Martes · velocidad y cambios de dirección.':'Miércoles · acondicionamiento y movilidad.';add('06:30','Arriba y desayuno');add('07:30','Trabajo');add('10:30','Almuerzo');add(n===3?'15:00':'15:15','Comida');add('16:45','Merienda');if(n===2){add('17:20','Calentamiento','10 min.','warmup');add('17:30','Entrenamiento','Velocidad y coordinación.','workout');}else{add(data.wedMode==='home'?'18:05':'18:35','Calentamiento','10 min.','warmup');add(data.wedMode==='home'?'18:15':'18:45','Entrenamiento','Acondicionamiento y movilidad.','workout');}add('21:00','Cena');add('21:30','Luces bajas y preparar mañana');add('21:45','Sin pantallas y ducha');add('22:15','A la cama');}
+ return {kind,hint,tasks};
+}
+const workouts={
+ 1:[
+  {day:1,title:'Fuerza · tren inferior',rest:90,items:[['Sentadilla búlgara','2 × 8 por pierna'],['Peso muerto a una pierna','2 × 8 · 5-10 kg'],['Nórdico','2 × 4'],['Copenhague · rodilla apoyada','2 × 15 s'],['Gemelo a una pierna','2 × 12'],['Plancha frontal','2 × 30 s'],['Plancha lateral','2 × 30 s']]},
+  {day:2,title:'Velocidad y cambios de dirección',rest:120,items:[['Aceleraciones','6 × 20 m · 70-80 %'],['Aceleración con frenada','4 repeticiones'],['Giros','4 por lado'],['Saltos con aterrizaje suave','2 × 5']]},
+  {day:3,title:'Acondicionamiento y movilidad',rest:180,items:[['Bloque 1','6 min · 15 s al 75 % / 15 s andando'],['Descanso','3 min'],['Bloque 2','6 min · 15 s al 75 % / 15 s andando'],['Movilidad de cadera','8 min']]},
+  {day:4,title:'Control, salto y balón',rest:90,items:[['Puente a una pierna','2 × 8'],['Saltos verticales','3 × 3'],['Toques y pases','10 min'],['Golpeos','10 · 50-70 %']]}
+ ],
+ 2:[{day:1,title:'Fuerza · tren inferior',rest:90,items:[['Sentadilla búlgara','2 × 8 por pierna'],['Peso muerto a una pierna','2 × 8 · 5-10 kg'],['Nórdico','2 × 4'],['Copenhague · rodilla apoyada','2 × 15 s'],['Gemelo a una pierna','2 × 12'],['Plancha frontal','2 × 30 s'],['Plancha lateral','2 × 30 s']]},{day:2,title:'Velocidad y cambios de dirección',rest:120,items:[['Aceleraciones','6 × 20 m · 70-80 %'],['Aceleración con frenada','4 repeticiones'],['Giros','4 por lado'],['Saltos con aterrizaje suave','2 × 5']]},{day:3,title:'Acondicionamiento y movilidad',rest:180,items:[['Bloques de intervalos','2 × 6 min · 15 s al 75 % / 15 s andando'],['Descanso','3 min'],['Movilidad de cadera','8 min']]},{day:4,title:'Control, salto y balón',rest:90,items:[['Puente a una pierna','2 × 8'],['Saltos verticales','3 × 3'],['Toques y pases','10 min'],['Golpeos','10 · 50-70 %']]}]
+};
+function getWorkoutForToday(){let d=new Date().getDay();return (workouts[1]||[]).find(w=>w.day===d)}
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='workout')renderWorkout();if(id==='progress')renderProgress();if(id==='log')renderLogs();window.scrollTo(0,0)}
+function renderToday(){
+ let d=new Date(),p=dayPlan(d),key=todayISO(),done=0; $('headerDate').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});$('dayType').textContent=p.kind;$('weekLabel').textContent='Semana '+data.week;$('dayHint').textContent=p.hint;
+ const checks=data.checks[key]||{};done=p.tasks.filter((t,i)=>checks[i]).length;let pct=Math.round(done/Math.max(1,p.tasks.length)*100);$('todayPct').textContent=pct+'%';$('todayBar').style.width=pct+'%';$('nextTitle').textContent=p.tasks.find((t,i)=>!checks[i])?.title||'Día completado';
+ $('agenda').innerHTML=p.tasks.map((t,i)=>`<div class="task ${checks[i]?'done':''}"><span class="time">${t.time}</span><input type="checkbox" ${checks[i]?'checked':''} onchange="toggleTask(${i},this.checked)"><div class="grow"><div class="tasktitle">${t.title}</div><div class="tiny">${t.desc}</div></div>${t.type==='workout'?'<span class="pill green">Sesión</span>':t.type==='match'?'<span class="pill warn">Partido</span>':''}</div>`).join('');
+ $('safetyNotice').innerHTML=data.medical?'<div class="notice green">Visto bueno registrado. Sigue exactamente las pautas y límites de tu profesional.</div>':'<div class="notice">Sin visto bueno registrado. No es un bloqueo, pero por tu historial y el tirón proximal reciente, evita asumir que este plan es clínicamente seguro: confirma con tu profesional qué actividades puedes realizar.</div>';
+ renderMeals();
+}
+function toggleTask(i,v){let k=todayISO();data.checks[k]=data.checks[k]||{};data.checks[k][i]=v;save();renderToday()}
+const mealList=[['Desayuno','Yogur griego o leche, avena y fruta'],['Almuerzo','Bocadillo de atún o 2 huevos'],['Comida','Pollo/pescado o legumbre + arroz/pasta + verdura'],['Merienda','Fruta y pan'],['Cena','2-3 huevos o pescado, patata y ensalada']];
+function renderMeals(){let k=todayISO(),m=data.meals[k]||{};$('meals').innerHTML=mealList.map((x,i)=>`<label class="meal" style="color:var(--text);font-size:13px"><input type="checkbox" ${m[i]?'checked':''} onchange="toggleMeal(${i},this.checked)"><span><b>${x[0]}</b><br><span class="tiny">${x[1]}</span></span></label>`).join('')+'<div class="tiny" style="margin-top:10px">Objetivo orientativo: ~120 g de proteína · 2-2,5 L de agua, más lo perdido por sudor.</div>'}
+function toggleMeal(i,v){let k=todayISO();data.meals[k]=data.meals[k]||{};data.meals[k][i]=v;save();renderMeals()}
+function acutePain(){data.painEvents.push({date:todayISO(),time:new Date().toISOString()});save();alert('SESIÓN DETENIDA. Si el dolor es agudo, punzante o aparece de forma repentina, no continúes ni intentes probar el músculo. Solicita valoración por un profesional sanitario. Si hay dolor intenso, incapacidad para apoyar, deformidad o empeoramiento importante, busca atención urgente.');}
+function renderWorkout(){
+ let w=getWorkoutForToday();$('workoutTitle').textContent=w?w.title:'Hoy no hay sesión programada';$('workoutDay').textContent=dayNames[new Date().getDay()];
+ $('workoutSafety').innerHTML=data.medical?'<div class="notice green">Recuerda respetar las pautas profesionales y mantener 3 repeticiones en reserva.</div>':'<div class="notice">Entrenamiento no bloqueado. Sin autorización registrada, no asumas que los ejercicios de carrera, salto, nórdicos o golpeo son adecuados para tu situación actual.</div>';
+ if(data.week>=5){$('workoutList').innerHTML='<div class="notice">Has llegado a la semana 5. No se generan nuevas cargas ni progresiones. Revisa el plan y tus registros con tu profesional antes de continuar.</div>';return}
+ if(!w){$('workoutList').innerHTML='<p class="muted">No hay entrenamiento programado para hoy. Los días de recuperación también cuentan.</p>';return}
+ $('workoutList').innerHTML=w.items.map((it,i)=>`<div class="exercise"><div class="row between"><div class="grow"><b>${it[0]}</b><p>${it[1]}</p></div><div class="counter"><button class="secondary" onclick="stepExercise(${i},-1)">−</button><strong id="ex${i}">0</strong><button class="secondary" onclick="stepExercise(${i},1)">+</button></div></div></div>`).join('')+`<div class="tiny" style="margin-top:12px">Marca las series completadas. Descanso recomendado de esta sesión: ${w.rest} segundos. Mantén 3 repeticiones en reserva.</div>`;
+ timerSec=w.rest;updateTimer();
+}
+function stepExercise(i,d){let el=$('ex'+i);el.textContent=Math.max(0,Number(el.textContent)+d)}
+function updateTimer(){$('timerDisplay').textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0')}
+function startTimer(){if(timerInt)return;timerInt=setInterval(()=>{if(timerSec>0){timerSec--;updateTimer()}else{pauseTimer();if(navigator.vibrate)navigator.vibrate([200,100,200]);alert('Descanso terminado.')}},1000)}
+function pauseTimer(){clearInterval(timerInt);timerInt=null}function resetTimer(){pauseTimer();timerSec=90;let w=getWorkoutForToday();if(w)timerSec=w.rest;updateTimer()}
+function saveLog(){let o={date:$('logDate').value||todayISO(),sleep:Number($('sleep').value||0),soreness:Number($('soreness').value),next:Number($('nextSoreness').value),effort:Number($('effort').value),notes:$('notes').value};data.logs=data.logs.filter(x=>x.date!==o.date);data.logs.push(o);data.logs.sort((a,b)=>a.date.localeCompare(b.date));save();let msg=o.next>3?'La molestia del día siguiente supera 3/10: considera repetir la semana con menos volumen y consulta si persiste o empeora.':'Registro guardado. Observa la evolución, no un dato aislado.';$('logFeedback').innerHTML=`<div class="notice ${o.next>3?'red':'green'}">${msg}</div>`;renderLogs();renderProgress()}
+function renderLogs(){$('logDate').value=$('logDate').value||todayISO();$('recentLogs').innerHTML=data.logs.slice(-7).reverse().map(x=>`${x.date}: sueño ${x.sleep} h · molestia ${x.soreness}/10 · día siguiente ${x.next}/10 · esfuerzo ${x.effort}/10`).join('<br>')||'Todavía no hay registros.'}
+function renderProgress(){
+ let start=localISO(weekStart()),keys=Object.keys(data.checks).filter(k=>k>=start),total=0,done=0;keys.forEach(k=>{let v=Object.values(data.checks[k]);total+=v.length;done+=v.filter(Boolean).length});let pct=total?Math.round(done/total*100):0;$('weekPct').textContent=pct+'%';$('weekCount').textContent=done+' tareas completadas';
+ let weeks={};Object.keys(data.checks).forEach(k=>{let wk=weekKey(k);weeks[wk]=(weeks[wk]||0)+Object.values(data.checks[k]).filter(Boolean).length});let streak=0,cur=weekStart();while(weeks[localISO(cur)]>0){streak++;cur.setDate(cur.getDate()-7)}$('streak').textContent=streak;
+ drawChart();let last=data.bridges.at(-1);$('bridgeLast').textContent=last?`Último: ${last.date}`:'Sin registros';$('bridgeDue').textContent='Próximo test: semana '+(Math.ceil(data.week/4)*4);$('bridgeHistory').innerHTML=data.bridges.slice(-5).reverse().map(x=>`${x.date}: I ${x.left} · D ${x.right} · ${x.note||'sin notas'}`).join('<br>')||'Sin tests registrados.';
+}
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let arr=data.logs.slice(-14);if(!arr.length){ctx.fillStyle='#a6b2a9';ctx.font='16px sans-serif';ctx.fillText('Añade registros para ver tu tendencia',20,100);return}let max=10;ctx.strokeStyle='#344137';ctx.lineWidth=1;for(let i=0;i<6;i++){let y=20+i*34;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(580,y);ctx.stroke()}function line(field,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();arr.forEach((v,i)=>{let x=40+i*(530/Math.max(1,arr.length-1)),y=190-v[field]/max*165;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()}line('sleep','#b7f36b');line('soreness','#ffbd69');ctx.fillStyle='#b7f36b';ctx.fillText('Sueño (h)',40,14);ctx.fillStyle='#ffbd69';ctx.fillText('Molestia (0-10)',140,14)}
+function saveBridge(){let l=Number($('bridgeL').value),r=Number($('bridgeR').value);if(!Number.isFinite(l)||!Number.isFinite(r)||$('bridgeL').value===''||$('bridgeR').value===''){alert('Introduce las repeticiones de ambas piernas.');return}data.bridges.push({date:todayISO(),left:l,right:r,note:$('bridgeNote').value,week:data.week});save();renderProgress();alert('Test guardado. Compara técnica y síntomas, no solo el número.')}
+function saveSettings(){data.medical=$('medical').checked;data.medicalNotes=$('medicalNotes').value;data.matchDay=$('matchDay').value;data.matchTime=$('matchTime').value;data.wedMode=$('wedMode').value;data.week=Math.max(1,Number($('planWeek').value)||1);data.creatine=$('creatine').checked;data.caffeine=$('caffeine').checked;save();renderToday();alert('Ajustes guardados.')}
+function fillSettings(){['medical','creatine','caffeine'].forEach(k=>$(k).checked=!!data[k]);$('medicalNotes').value=data.medicalNotes;$('matchDay').value=data.matchDay;$('matchTime').value=data.matchTime;$('wedMode').value=data.wedMode;$('planWeek').value=data.week}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='volando-copia-'+todayISO()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...defaults,...JSON.parse(r.result)};save();fillSettings();renderToday();renderProgress();alert('Copia importada.')}catch(err){alert('No se pudo leer el archivo.')}};r.readAsText(f)}
+function resetData(){if(confirm('¿Borrar todos los registros y ajustes guardados en este dispositivo?')){localStorage.removeItem('volandoData');data={...defaults};fillSettings();renderToday();renderProgress();}}
+async function enableNotifications(){if(!('Notification'in window)){$('notifStatus').textContent='Este navegador no admite notificaciones.';return}let p=await Notification.requestPermission();$('notifStatus').textContent=p==='granted'?'Permiso concedido. Los avisos se programan mientras la app esté abierta.':'Permiso no concedido.';if(p==='granted')new Notification('VOLANDO',{body:'Notificaciones activadas. ¡A por la semana!'});}
+function init(){fillSettings();$('logDate').value=todayISO();renderToday();renderLogs();renderProgress();if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+init();
+</script>
+</body></html>
